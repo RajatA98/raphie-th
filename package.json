@@ -1,0 +1,31 @@
+{
+  "name": "raphie-th",
+  "version": "1.0.0",
+  "description": "CLI that writes rule-compliant cold outreach emails for Raphie using the OpenAI SDK.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env bin/cli.js",
+    "test": "node --test",
+    "check": "node bin/check.js",
+    "preview": "node --env-file-if-exists=.env bin/preview.js",
+    "eval": "node --env-file-if-exists=.env scripts/eval.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RajatA98/raphie-th.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RajatA98/raphie-th/issues"
+  },
+  "homepage": "https://github.com/RajatA98/raphie-th#readme",
+  "dependencies": {
+    "openai": "^7.66.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "bin": {
+    "raphie-email": "bin/cli.js"
+  }
+}

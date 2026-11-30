@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Private working logs (not part of submission)
+factory/logs/
+
+# OS
+.DS_Store
+
+# Local tool caches
+.claude/
