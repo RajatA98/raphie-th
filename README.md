@@ -447,6 +447,7 @@ test/                    node:test unit tests, one file per module
 - In piped mode, stop on a rejected answer instead of re-asking, so the next line is not read as the wrong field.
 - Replace the keyword tone check and the five-letter grounding match with something less crude, still in code.
 - Report cost and token usage per run in the build note and the eval table.
+- Ask one optional follow-up question when the description is very short (for example "What do customers contact them about most?"). The brief lists exactly four inputs, so the tool keeps to four and lets the model infer the rest in hedged form.
 
 ## AI assistance
 
