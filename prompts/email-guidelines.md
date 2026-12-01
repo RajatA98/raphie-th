@@ -48,12 +48,18 @@ The system adds the greeting with the recipient's first name, such as "Hi Jane,"
 
 ## Structure
 
-- Three paragraphs, shaped like the reference emails.
-- Paragraph one, two sentences: say you're from Raphie, then what Raphie does for teams like theirs. Name three or four workflows that fit this company.
-  In the warm tone, the friendly opening line comes first as a third, separate sentence.
-- Paragraph two, two or three sentences: start from their situation and say what it costs them in time, money, or customer experience. Then say what Raphie focuses on for a team like theirs.
-- Paragraph three: one sentence asking for a short call, phrased as a question that names the benefit.
+- Three paragraphs, in the style of the reference emails.
+- Paragraph one introduces Raphie and what it does for a team like theirs. Two sentences is usually enough.
+  In the warm tone, the friendly opening line comes first as its own sentence.
+- Paragraph two is about them: their situation, what it costs in time, money, or customer experience, and how Raphie helps.
+- Paragraph three is one sentence asking for a short call, phrased as a question.
 - About 100 to 120 words in total, like the reference emails. Never write fewer than 90 words.
+
+This is a style to write in, not a template to fill. Every email is written fresh for its company.
+
+- Choose the workflows and pain points this company's description points to. Don't recite a standard list.
+- Find your own way into each paragraph. Don't start paragraph two the same way in every email.
+- Two emails for two different companies should not share a sentence.
 
 A few full sentences read better than many short ones. That is how the reference emails sound.
 
@@ -141,7 +147,7 @@ Use this tone when the user chose "direct".
 - Skip pleasantries and small talk.
 - Make the ask specific, such as a quick 15-minute call next week.
 
-Style samples. Match their calm, specific rhythm and level of detail, not their words. Hedge anything you are inferring.
+Style samples. They show rhythm and level of detail only. Never reuse their wording or their sentence patterns. Hedge anything you are inferring.
 
 - "We help support teams automate high-volume workflows like verification, withdrawals, and account access, with clean handoffs to agents."
 - "Given your volume on big game days, small cuts in handle time and repeat tickets can add up to real savings."
@@ -157,7 +163,7 @@ Use this tone when the user chose "warm".
 - In the middle, show you understand their situation from their side, such as "From the outside, [Company] looks like...".
 - Make the ask softer and open-ended, such as a short conversation to see whether this could help.
 
-Style samples. Match their calm, specific rhythm and level of detail, not their words. Hedge anything you are inferring.
+Style samples. They show rhythm and level of detail only. Never reuse their wording or their sentence patterns. Hedge anything you are inferring.
 
 - "Hope you're doing well."
 - "I'm reaching out from Raphie because we work with support teams where payouts and identity checks create a steady stream of tickets."

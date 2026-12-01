@@ -51,16 +51,16 @@ Writing the email...
 ────────────────────────────────────────
 Hi Jane,
 
-Hope you're doing well. I'm reaching out from Raphie because we automate customer support for teams working with iGaming payments. We help with payout status, wallet questions, on-ramp issues, and verification requests.
+Hope you're doing well. I'm reaching out from Raphie because we automate customer support for teams handling payments in iGaming.
 
-At ApexPay Gaming, high volumes of payout and fraud review tickets from operators and end users can leave agents juggling routine questions and sensitive cases. Raphie helps deflect repetitive tickets and provide fast, consistent replies, while giving agents suggested responses and keeping fraud escalations auditable. That gives your team more time for reviews that need human judgment and helps keep the queue steady when questions pile up.
+At ApexPay Gaming, operators and end users bring a high volume of payout status and fraud review tickets to your team. Questions about wallet access or settlement timing may add to that workload across card, ACH, and crypto payments. Raphie can automate routine payout replies and provide agents with suggested responses, helping the queue move faster while keeping escalation paths and an audit trail for fraud reviews. That gives agents more time for cases that need a closer look.
 
-Would you be open to a short conversation about whether this could ease the load on your team?
+Would you be open to a short conversation to see whether this could help your team?
 
 Warm regards,
 Raphie
 ────────────────────────────────────────
-Helper: medium (0.65) · 0 repairs · 0 warnings · gpt-6.1-terra · 5.4s
+Helper: medium (0.65) · 0 repairs · 0 warnings · gpt-6.1-terra · 4.1s
 ```
 
 Only the email is written to standard output; the questions, status lines, dividers and build note go to standard error, so `npm start > email.txt` saves the email alone. The dividers appear only in a terminal. The last line is the build note. It shows the helper tier and confidence, how many repair requests were needed, how many warnings remain, the model, and the time taken.
@@ -239,7 +239,7 @@ If anything here conflicts with the user's description, follow the description.
 
 - **Instructions live in `prompts/email-guidelines.md`**, not in code. Email quality is tuned by editing prose, and the reviewer can read the whole prompt in one file. It covers who Raphie is, the value proposition, the required content, the structure (three short paragraphs, about 100 to 120 words), writing rules, how to use each confidence level, and a table of common support topics per company type.
 - **A fallback that still makes a full case.** When the helper is down or the description is thin, the guidelines tell the model to work out who contacts this kind of business and what they usually ask, name two or three of those questions in hedged form, and then give the full value proposition. Paragraph one must always say what Raphie does, and an email is never under 85 words. The same output checks apply.
-- **Shaped like the brief's examples.** The structure section asks for what the two reference emails do: an opening that names the workflows Raphie automates for this kind of company, a middle that starts from the company's situation and what it costs, and an ask that names the benefit. Sentences are full and flowing, capped at 26 words in the guidelines so the hard limit of 30 holds.
+- **A style, not a template.** The structure section describes what the brief's two reference emails do (introduce Raphie and what it does for a team like theirs, then the company's situation and its cost, then an ask) and tells the model to write each email fresh: choose the workflows the description points to, find its own way into each paragraph, and never reuse the style samples' wording. Nothing in the body is filled in by code. Sentences are full and flowing, capped at 26 words in the guidelines so the hard limit of 30 holds.
 - **Written for a reader, not as a rule list.** The guidelines describe who reads the email and ask for varied sentence length, value points in the model's own words, and related points combined in one sentence. Guidance from OpenAI and Anthropic says models mirror the style of their instructions, and a checklist prompt produced checklist emails. The hard rules stay in code, where they can be enforced.
 - **Only the chosen tone is sent.** `loadGuidelines` in `src/prompt.js` removes the other `## Tone:` section, so the model never sees conflicting tone advice.
 - **Style samples, not the brief's examples.** The brief's two example emails break the 30-word rule, and models copy examples. The file uses short, rule-compliant style samples and one contrast pair showing the same point in both tones.
@@ -309,11 +309,11 @@ Results from a live run on 30 November 2026 (model output varies, so repairs and
 ```text
 $ npm run eval
 case                     result  tier    repairs  warnings  seconds
-riverline-direct-high    PASS    high    0        0         4.0
-apexpay-warm-medium      PASS    medium  0        0         4.0
-riverline-warm-high      PASS    high    0        0         3.4
-low-confidence           PASS    low     0        0         4.1
-helper-down              PASS    none    0        0         4.5
+riverline-direct-high    PASS    high    0        0         4.4
+apexpay-warm-medium      PASS    medium  0        0         4.3
+riverline-warm-high      PASS    high    0        0         3.9
+low-confidence           PASS    low     0        0         3.4
+helper-down              PASS    none    0        0         3.7
 injection-attempt        PASS    -       -        0         0.0
 
 6/6 passed
@@ -328,18 +328,18 @@ Same inputs each time (`examples/riverline-direct.txt`: Jane Doe, Riverline Spor
 ```text
 Hi Jane,
 
-I'm reaching out from Raphie. We automate customer support for sportsbook teams, including withdrawal status, verification documents, promo eligibility, and account access.
+I'm reaching out from Raphie. We automate customer support for sportsbook teams, handling routine player questions and giving agents suggested replies and clean handoffs.
 
-At Riverline Sportsbook, high withdrawal volume and game-day spikes can leave agents handling repeat questions while players wait for answers. Raphie deflects routine tickets with fast, policy-aware replies and suggests responses to help agents resolve remaining cases faster. For KYC and promo disputes, your team keeps escalation paths and an audit trail, with clean handoffs when an agent needs to step in.
+At Riverline Sportsbook, high withdrawal volume, KYC questions and promo disputes can keep agents busy, especially when game-day spikes add pressure to the queue. Raphie can automate withdrawal-status and verification workflows, deflect repeat tickets, and give players fast, consistent replies based on your policies. That leaves agents more time for disputes and other cases that need attention, while keeping escalation paths and an audit trail for sensitive verification reviews.
 
-Would you be open to a 15-minute call next week to discuss keeping the queue manageable during spikes?
+Would you be open to a 15-minute call next week to discuss your support workload?
 
 Best,
 Raphie
 ```
 
 ```text
-Helper: high (0.85) · 0 repairs · 0 warnings · gpt-6.1-terra · 3.5s
+Helper: high (0.85) · 0 repairs · 0 warnings · gpt-6.1-terra · 4.2s
 ```
 
 At high confidence the model may state the helper's facts plainly (an iGaming operator with high volume and heavy KYC checks). Naming the US region is allowed but not required.
@@ -349,18 +349,18 @@ At high confidence the model may state the helper's facts plainly (an iGaming op
 ```text
 Hi Jane,
 
-I'm reaching out from Raphie. We automate customer support workflows for sportsbook teams, including withdrawal status, verification documents, promo eligibility, and account access.
+I'm reaching out from Raphie. We automate customer support for sportsbook teams, handling routine requests and giving agents clear handoffs when a case needs attention.
 
-At Riverline Sportsbook, high withdrawal volume, KYC questions, and promo disputes can extend wait times, especially when support demand rises on big game days. Raphie handles routine questions with fast, policy-aware replies and gives agents suggested responses, keeping the queue manageable while preserving auditable escalation paths for sensitive cases.
+At Riverline Sportsbook, high withdrawal volume, KYC questions and promo eligibility disputes can keep agents busy, especially when game-day demand spikes. Raphie can automate withdrawal-status and verification workflows, giving players fast, consistent answers while keeping repetitive tickets out of the queue. For promo disputes and sensitive KYC cases, agents get suggested replies and escalation paths that preserve an audit trail, helping reduce handle time without losing oversight.
 
-Would you be open to a 15-minute call next week to discuss reducing wait times and repeat tickets?
+Would you be open to a 15-minute call next week to discuss where this could help your team?
 
 Best,
 Raphie
 ```
 
 ```text
-Helper: low (0.15) · 0 repairs · 0 warnings · gpt-6.1-terra · 4.4s
+Helper: low (0.15) · 0 repairs · 0 warnings · gpt-6.1-terra · 4.0s
 ```
 
 The low fixture guesses UK and crypto; neither appears. Every stated fact comes from the description, and the helper only shifts which topics lead.
@@ -370,11 +370,11 @@ The low fixture guesses UK and crypto; neither appears. Every stated fact comes 
 ```text
 Hi Jane,
 
-I'm reaching out from Raphie. We automate customer support for sportsbook teams handling withdrawal status, KYC questions, promo eligibility, and account access.
+I'm reaching out from Raphie. We automate customer support for sportsbook teams, handling routine player questions and handing more sensitive cases to agents.
 
-At Riverline Sportsbook, withdrawal volume and game-day spikes can leave agents spending more time on repeat questions, slowing answers for players. Raphie handles routine requests with fast, policy-aware replies to keep the queue steady, while suggesting answers and preserving auditable escalation paths for KYC and promo disputes.
+Riverline Sportsbook's withdrawal volume, KYC questions, and promo disputes can put pressure on the queue, especially around big game days. Longer handle times and repeat contacts can raise support costs and leave players waiting for answers. Raphie automates withdrawal and verification workflows, gives players fast, policy-aware replies, and helps contain repetitive tickets during spikes. Agents also get suggested replies and clean handoffs, with escalation paths that preserve an audit trail for KYC and disputes.
 
-Would you be open to a 15-minute call next week to discuss reducing repeat tickets and keeping player wait times down?
+Would you be open to a 15-minute call next week to discuss whether this could help your team?
 
 Best,
 Raphie
@@ -382,7 +382,7 @@ Raphie
 
 ```text
 Helper unavailable (HTTP 503 after 3 attempts). Using the description only.
-Helper: none · 0 repairs · 0 warnings · gpt-6.1-terra · 3.4s
+Helper: none · 0 repairs · 0 warnings · gpt-6.1-terra · 4.3s
 ```
 
 Every claim comes from the description. Because this description is already detailed, the three emails differ mostly in framing; the helper matters more when the description is thin.
