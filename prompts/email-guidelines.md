@@ -46,10 +46,14 @@ The system adds the greeting with the recipient's first name, such as "Hi Jane,"
 ## Structure
 
 - Three short paragraphs.
-- Paragraph one: who we are, and why we're writing to them.
-- Paragraph two: their likely support challenges, and how Raphie helps with them.
+- Paragraph one: say what Raphie does, then why that matters to this company. Two or three sentences.
+- Paragraph two: their likely support challenges, and how Raphie helps with them. Three or four sentences.
 - Paragraph three: one sentence asking for a short call, phrased as a question.
-- About 100 to 120 words in total, like the reference emails. Shorter is fine if every required point is covered.
+- About 100 to 120 words in total, like the reference emails. Never write fewer than 85 words.
+
+The reader has never heard of Raphie. Paragraph one must say that Raphie automates customer support.
+The reason for writing is their support workload. It is never a compliment about their product.
+Paragraph two must cover at least three of the first four value points, each tied to their situation.
 
 ## Writing rules
 
@@ -82,6 +86,20 @@ You will receive the user's description of the company. You may also receive hin
 - **Low confidence guidance** suggests which pain points and value points to lead with. Let it shape your emphasis, but never state or imply it as a fact about the company.
 - Use only the information provided. It's fine to leave a hint unused if it doesn't help the email.
 - If the company is outside iGaming, write about their support needs plainly. Don't add betting language.
+
+When no research hints are available, do the research step yourself from the description.
+
+- Decide which type of company this most likely is, using the table below.
+- Use that row's support topics to shape the angle, as you would with a medium confidence hint.
+- Hedge those topics, because they are your inference. Facts stated in the description need no hedge.
+- Never infer a region, a crypto link, or any number.
+
+When the description says little about support, the email must still make a full case.
+
+- Work out who contacts this kind of business and what they usually ask.
+- Name two or three of those routine questions, hedged with words like "likely" or "probably".
+- Say why those questions suit automation: they repeat, and the answers rarely change.
+- Then give the value points in full. They are claims about Raphie, so they need no hedging.
 
 How the type of company changes the angle. These are common patterns, not facts about this prospect. Mention only what the description or a hint supports, hedged to match its confidence.
 
