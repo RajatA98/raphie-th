@@ -9,12 +9,20 @@ import { DEFAULT_MODEL, generateEmail } from "./generate.js";
 import { locationLabel } from "./prompt.js";
 
 const INTERRUPTED = 130;
+// Wording follows the brief; the "n/4" counter tells the user how far along they are.
 const QUESTIONS = [
-  { key: "recipientName", text: "Recipient name: ", validate: validateName },
-  { key: "companyName", text: "Company name: ", validate: validateCompany },
-  { key: "description", text: "Short company description: ", validate: validateDescription },
-  { key: "tone", text: "Tone (direct or warm): ", validate: validateTone },
+  { key: "recipientName", text: "1/4  Recipient's name: ", validate: validateName },
+  { key: "companyName", text: "2/4  Company name: ", validate: validateCompany },
+  {
+    key: "description",
+    text: "3/4  Short description of the company: ",
+    validate: validateDescription,
+  },
+  { key: "tone", text: "4/4  Tone (direct or warm): ", validate: validateTone },
 ];
+const INTRO = "Raphie outreach email writer. Four questions, then your email.\n\n";
+// U+2500 box-drawing line, so the output rules' em dash ban never trips on the frame.
+const DIVIDER = `${"\u2500".repeat(40)}\n`;
 
 function parseOptions(argv) {
   const parsed = parseArgs({
@@ -50,6 +58,24 @@ async function askQuestions(stdin, stderr, signal) {
     signal.removeEventListener("abort", close);
     asker.close();
   }
+}
+
+// Everything except the email goes to stderr, so `npm start > email.txt` saves only the email.
+function writeIntro(stdin, stderr) {
+  if (stdin.isTTY) stderr.write(INTRO);
+}
+
+function writeLookingUp(stdin, stderr, companyName) {
+  // A terminal leaves the cursor right after the last answer; piped mode already ended it.
+  if (stdin.isTTY) stderr.write("\n");
+  stderr.write(`Looking up ${companyName}...\n`);
+}
+
+// The frame is only for a person reading a terminal; a redirected email stays clean.
+function writeEmail(stdout, stderr, text) {
+  if (stdout.isTTY) stderr.write(`\n${DIVIDER}`);
+  stdout.write(`${text}\n`);
+  if (stdout.isTTY) stderr.write(DIVIDER);
 }
 
 function writeFailure(stderr, error, blocks = []) {
@@ -115,6 +141,7 @@ async function runMain({ stdin, stdout, stderr, env, argv, client, fetch, signal
     return 1;
   }
 
+  writeIntro(stdin, stderr);
   const answers = await askQuestions(stdin, stderr, signal);
   if (answers === null || signal.aborted) return INTERRUPTED;
 
@@ -124,6 +151,7 @@ async function runMain({ stdin, stdout, stderr, env, argv, client, fetch, signal
   }
 
   const started = performance.now();
+  writeLookingUp(stdin, stderr, answers.companyName);
   const helperResult = await lookUpHelper(answers.companyName, options, env, fetch);
   if (signal.aborted) return INTERRUPTED;
   const helper = buildConditioning(helperResult);
@@ -131,6 +159,7 @@ async function runMain({ stdin, stdout, stderr, env, argv, client, fetch, signal
     stderr.write(`Helper unavailable (${helperResult.reason}). Using the description only.\n`);
   }
 
+  stderr.write("Writing the email...\n");
   const rounds = [];
   const result = await generateEmail({ ...answers, helper }, {
     client: client ?? openAiClient(env),
@@ -147,7 +176,7 @@ async function runMain({ stdin, stdout, stderr, env, argv, client, fetch, signal
     return 1;
   }
 
-  stdout.write(`${result.text}\n`);
+  writeEmail(stdout, stderr, result.text);
   stderr.write(`${buildNote(helper.tier, helperResult, result, started)}\n`);
   for (const warning of result.warnings) stderr.write(`${warning.rule}: ${warning.message}\n`);
   if (options.debug) debugDetails(stderr, helper.tier, helperResult, rounds);

@@ -16,7 +16,7 @@ const GOOD_EMAIL = [
   "",
 ].join("\n");
 
-const GOOD_STDERR = "Recipient name: Company name: Short company description: "
+const GOOD_STDERR = "1/4  Recipient's name: 2/4  Company name: 3/4  Short description of the company: "
   + "Tone (direct or warm): Helper: high (0.85) · 1 repair · 0 warnings · gpt · 4.2s\n";
 
 function emailCase(expectOverrides = {}) {
