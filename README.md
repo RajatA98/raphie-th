@@ -14,6 +14,12 @@ npm start
 
 The tool asks for the recipient name, company name, a short company description, and the tone (`direct` or `warm`), then prints the email.
 
+**If the helper service is down:** the helper endpoint returned HTTP 503 on every request while this was built (see "Assumptions and known conditions"). The tool still works: it retries for a few seconds, says so, and writes the email from the description alone. To see how high, medium and low helper confidence change the email, use a saved helper response:
+
+```bash
+HELPER_FIXTURE=high npm start      # or medium, low, down
+```
+
 Other ways to run it:
 
 ```bash
